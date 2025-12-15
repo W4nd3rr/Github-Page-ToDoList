@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoList - Sistema de Gestión de Tareas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="#">
+                    <img src="img/37092911fd23888f2f2a5123b7fc1d96-removebg-preview.png" alt="logo" class="logo">
+                    <h2>hatToDo</h2>
+                </a>
+            </div>
+            <ul class="sidebar-links">
+                <li>
+                    <a href="#" class="link active">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="link">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        Tasks
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="link">
+                        <i class="fa-solid fa-calendar"></i>
+                        Calendar
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="link">
+                        <i class="fa-solid fa-user-group"></i>
+                        Members
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <div class="main">
+            <div class="main-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar tareas...">
+                </div>
+                <div class="right-bar">
+                    <i class="fa-solid fa-message btn-bar"></i>
+                    <i class="fa-solid fa-bell btn-bar"></i>
+                    <i class="fa-solid fa-user btn-bar"></i>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <!-- Sección de Filtros -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label for="filterSubject">
+                            <i class="fa-solid fa-book"></i> Materia
+                        </label>
+                        <select id="filterSubject" class="filter-select">
+                            <option value="all">Todas las materias</option>
+                            <option value="moral-civica">Moral y Cívica</option>
+                            <option value="lengua-espanola">Lengua Española</option>
+                            <option value="emprendimiento">Emprendimiento</option>
+                            <option value="educacion-fisica">Educación Física</option>
+                            <option value="matematicas">Matemáticas</option>
+                            <option value="ingles">Inglés</option>
+                            <option value="aleman">Alemán</option>
+                            <option value="implementacion-aplicaciones-sistemas">Implementación y Aplicaciones Sistemas</option>
+                            <option value="fisica">Física</option>
+                            <option value="ciencias-sociales">Ciencias Sociales</option>
+                            <option value="desarrollo-implementacion-soluciones-web">Desarrollo Implementación y Soluciones Web</option>
+                            <option value="educacion-artistica">Educación Artística</option>
+                            <option value="formacion-humana">Formación Humana</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterPriority">
+                            <i class="fa-solid fa-flag"></i> Prioridad
+                        </label>
+                        <select id="filterPriority" class="filter-select">
+                            <option value="all">Todas las prioridades</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Media">Media</option>
+                            <option value="Baja">Baja</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sortBy">
+                            <i class="fa-solid fa-sort"></i> Ordenar por
+                        </label>
+                        <select id="sortBy" class="filter-select">
+                            <option value="date-asc">Fecha (Próximas primero)</option>
+                            <option value="date-desc">Fecha (Lejanas primero)</option>
+                            <option value="priority">Prioridad</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Contenedor de Tareas -->
+                <div id="tasksContainer" class="tasks-container">
+                    <!-- Las tarjetas se generan dinámicamente con JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Botón flotante para agregar tarea -->
+            <button title="Agregar tarea" class="btn-add" onclick="togglePopup()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            
+            <!-- Popup para agregar/editar tarea -->
+            <div id="popupOverlay" class="overlay-container">
+                <div class="popup-box">
+                    <h2>Agregar tarea</h2>
+                    <form class="form-container">
+                        <label class="form-label" for="title">Título</label>
+                        <input type="text" class="form-input" id="title" name="title" required>
+                        
+                        <label for="school-subject" class="form-label">Materia</label>
+                        <select name="school-subject" id="school-subject" class="form-input" required>
+                            <option value="" hidden>--Selecciona una materia--</option>
+                            <option value="moral-civica">Moral y Cívica</option>
+                            <option value="lengua-espanola">Lengua Española</option>
+                            <option value="emprendimiento">Emprendimiento</option>
+                            <option value="educacion-fisica">Educación Física</option>
+                            <option value="matematicas">Matemáticas</option>
+                            <option value="ingles">Inglés</option>
+                            <option value="aleman">Alemán</option>
+                            <option value="implementacion-aplicaciones-sistemas">Implementación y Aplicaciones Sistemas</option>
+                            <option value="fisica">Física</option>
+                            <option value="ciencias-sociales">Ciencias Sociales</option>
+                            <option value="desarrollo-implementacion-soluciones-web">Desarrollo Implementación y Soluciones Web</option>
+                            <option value="educacion-artistica">Educación Artística</option>
+                            <option value="formacion-humana">Formación Humana</option>
+                        </select>
+                        
+                        <div class="form-box">
+                            <div class="form-caja">
+                                <label for="date" class="form-label">Fecha de entrega</label>
+                                <input type="date" required name="date" class="form2-input">
+                            </div>
+                            <div class="form-caja caja2">
+                                <label for="priority" class="form-label">Prioridad</label>
+                                <select name="priority" id="priority" class="form2-input" required>
+                                    <option value="" hidden>--Nivel de prioridad--</option>
+                                    <option value="Alta">Alta</option>
+                                    <option value="Media">Media</option>
+                                    <option value="Baja">Baja</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <label for="details" class="form-label">Detalles</label>
+                        <textarea name="details" id="details" class="form-textarea" required></textarea>
+                        
+                        <div class="btn-form">
+                            <button type="button" class="btn-close-popup" onclick="togglePopup()">Cerrar</button>
+                            <button class="btn-submit" type="submit">Enviar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Modal para ver detalles completos -->
+            <div id="detailsModal" class="modal-container">
+                <div id="modalContent" class="modal-content">
+                    <!-- El contenido se genera dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
